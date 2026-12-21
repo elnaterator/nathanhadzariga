@@ -56,4 +56,17 @@ describe("Header", () => {
     const portfolioLink = screen.getByRole("link", { name: /portfolio/i });
     expect(portfolioLink).toHaveClass("border-blue-500");
   });
+
+  it("keeps section active on nested paths but not Home", () => {
+    mockUsePathname.mockReturnValue("/blog/hello-world");
+
+    render(<Header />);
+
+    expect(screen.getByRole("link", { name: /^blog$/i })).toHaveClass(
+      "border-blue-500"
+    );
+    expect(screen.getByRole("link", { name: /^home$/i })).not.toHaveClass(
+      "border-blue-500"
+    );
+  });
 });

@@ -1,4 +1,5 @@
 import type { NextConfig } from "next";
+import createMDX from "@next/mdx";
 
 const nextConfig: NextConfig = {
   // Configure page extensions to include MDX
@@ -12,4 +13,12 @@ const nextConfig: NextConfig = {
   // },
 };
 
-export default nextConfig;
+// Plugin names are strings so Turbopack can serialize them.
+const withMDX = createMDX({
+  options: {
+    remarkPlugins: ["remark-frontmatter", "remark-gfm"],
+    rehypePlugins: ["rehype-highlight"],
+  },
+});
+
+export default withMDX(nextConfig);

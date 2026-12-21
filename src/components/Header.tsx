@@ -6,6 +6,12 @@ import { usePathname } from "next/navigation";
 export default function Header() {
   const pathname = usePathname();
 
+  // Exact match for "/", prefix match for sections so /blog/post stays active.
+  const isActive = (path: string) =>
+    path === "/"
+      ? pathname === "/"
+      : pathname === path || pathname.startsWith(`${path}/`);
+
   const navItems = [
     { name: "Home", path: "/" },
     { name: "Portfolio", path: "/portfolio" },
@@ -34,7 +40,7 @@ export default function Header() {
                 className={`
                   text-sm font-medium transition-colors hover:text-white
                   ${
-                    pathname === item.path
+                    isActive(item.path)
                       ? "text-white border-b-2 border-blue-500"
                       : "text-gray-400"
                   }

@@ -1,3 +1,5 @@
+import Link from "next/link";
+
 export default function Home() {
   return (
     <div className="container mx-auto px-4 py-16">
@@ -24,18 +26,18 @@ export default function Home() {
 
         {/* Quick Links */}
         <div className="flex flex-wrap gap-4 justify-center">
-          <a
+          <Link
             href="/portfolio"
             className="px-6 py-3 bg-blue-600 hover:bg-blue-700 text-white rounded-lg transition-colors font-medium"
           >
             View Portfolio
-          </a>
-          <a
+          </Link>
+          <Link
             href="/blog"
             className="px-6 py-3 bg-gray-800 hover:bg-gray-700 text-white rounded-lg transition-colors font-medium border border-gray-700"
           >
             Read Blog
-          </a>
+          </Link>
         </div>
       </div>
     </div>
