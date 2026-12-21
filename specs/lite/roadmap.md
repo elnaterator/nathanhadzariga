@@ -23,12 +23,14 @@ Short description of the work. Acceptance criteria, constraints, links.
 
 -->
 
-## 001 Restore E2E against Vercel preview deployments
+## 001 Restore E2E against Vercel preview deployments - SHIPPED
 
 CI E2E job is hardcoded to production (`BASE_URL: https://nathanhadzariga.vercel.app` in
 `.github/workflows/ci.yml`) since commit cff41ea ("Temporarily test E2E against production").
 Point it back at the PR's preview deployment URL so changes are tested before they go live.
-Keep the `VERCEL_AUTOMATION_BYPASS_SECRET` bypass working.
+~~Keep the `VERCEL_AUTOMATION_BYPASS_SECRET` bypass working.~~ Dropped in 236f5e8: preview
+deployments are public, so no bypass header is needed. Restore it if Vercel deployment
+protection is turned back on.
 
 ## 002 Blog index and MDX posts
 
