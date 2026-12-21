@@ -1,20 +1,13 @@
 import { format, parseISO } from "date-fns";
-import CardLink from "@/components/CardLink";
+import LinkRow from "@/components/LinkRow";
+import TechList from "@/components/TechList";
 import type { Poc, PocStatus } from "@/content/pocs";
 
-const statusStyles: Record<PocStatus, { label: string; className: string }> = {
-  active: {
-    label: "Active",
-    className: "border-green-800 bg-green-950 text-green-300",
-  },
-  paused: {
-    label: "Paused",
-    className: "border-yellow-800 bg-yellow-950 text-yellow-300",
-  },
-  archived: {
-    label: "Archived",
-    className: "border-gray-700 bg-gray-800 text-gray-400",
-  },
+// Status is the one place color carries meaning: only live work gets the accent.
+const statusStyles: Record<PocStatus, { label: string; dot: string }> = {
+  active: { label: "Active", dot: "bg-accent" },
+  paused: { label: "Paused", dot: "bg-muted" },
+  archived: { label: "Archived", dot: "border border-muted" },
 };
 
 export default function PocCard({ poc }: { poc: Poc }) {
@@ -22,42 +15,23 @@ export default function PocCard({ poc }: { poc: Poc }) {
   const badge = statusStyles[status];
 
   return (
-    <article className="flex h-full flex-col rounded-lg border border-gray-800 bg-gray-900 p-6">
-      <div className="flex items-start justify-between gap-4">
-        <h2 className="text-xl font-semibold">{title}</h2>
-        <span
-          className={`shrink-0 rounded-full border px-3 py-1 text-xs ${badge.className}`}
-        >
-          {badge.label}
+    <article className="flex h-full flex-col">
+      <h2 className="text-xl font-bold tracking-tight">{title}</h2>
+      <div className="mt-1 flex flex-wrap items-center gap-x-5 text-sm text-muted">
+        <span className="inline-flex items-center gap-2">
+          <span
+            aria-hidden="true"
+            className={`inline-block h-2 w-2 rounded-full ${badge.dot}`}
+          />
+          <span>{badge.label}</span>
         </span>
+        {date && (
+          <time dateTime={date}>{format(parseISO(date), "MMM yyyy")}</time>
+        )}
       </div>
-      {date && (
-        <time dateTime={date} className="mt-1 text-sm text-gray-500">
-          {format(parseISO(date), "MMM yyyy")}
-        </time>
-      )}
-      <p className="mt-2 text-gray-300">{description}</p>
-      {tech && tech.length > 0 && (
-        <ul aria-label="Technologies" className="mt-4 flex flex-wrap gap-2">
-          {tech.map((t) => (
-            <li
-              key={t}
-              className="rounded-full border border-gray-700 bg-gray-800 px-3 py-1 text-xs text-gray-300"
-            >
-              {t}
-            </li>
-          ))}
-        </ul>
-      )}
-      {links && links.length > 0 && (
-        <ul aria-label="Links" className="mt-auto flex gap-4 pt-4">
-          {links.map((link) => (
-            <li key={link.href}>
-              <CardLink link={link} />
-            </li>
-          ))}
-        </ul>
-      )}
+      <p className="mt-3 max-w-[60ch] text-foreground/80">{description}</p>
+      <TechList tech={tech} />
+      <LinkRow links={links} />
     </article>
   );
 }

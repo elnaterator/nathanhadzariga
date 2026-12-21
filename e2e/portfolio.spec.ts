@@ -12,18 +12,19 @@ test.describe("Portfolio", () => {
 
     const card = page
       .getByRole("article")
-      .filter({ hasText: "nathanhadzariga.com" });
+      .filter({ has: page.getByRole("heading", { name: "pktx" }) });
     await expect(card).toBeVisible();
     await expect(
-      card.getByRole("list", { name: "Technologies" }).getByText("Next.js")
+      card.getByRole("list", { name: "Technologies" }).getByText("FastAPI")
     ).toBeVisible();
 
     const source = card.getByRole("link", { name: "Source" });
+    await expect(source).toHaveAttribute(
+      "href",
+      "https://github.com/elnaterator/pktx"
+    );
     await expect(source).toHaveAttribute("target", "_blank");
     await expect(source).toHaveAttribute("rel", "noopener noreferrer");
-
-    await card.getByRole("link", { name: "Blog" }).click();
-    await expect(page).toHaveURL(/\/blog$/);
   });
 
   test("home CTA navigates to portfolio", async ({ page }) => {

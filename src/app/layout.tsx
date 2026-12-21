@@ -1,13 +1,14 @@
 import type { Metadata } from "next";
-import { Inter } from "next/font/google";
+import { Schibsted_Grotesk } from "next/font/google";
 import { Analytics } from "@vercel/analytics/react";
 import Header from "../components/Header";
 import Footer from "../components/Footer";
+import { themeScript } from "../lib/theme";
 import "./globals.css";
 
-const inter = Inter({
+const grotesk = Schibsted_Grotesk({
   subsets: ["latin"],
-  variable: "--font-inter",
+  variable: "--font-grotesk",
 });
 
 export const metadata: Metadata = {
@@ -51,9 +52,14 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className="dark">
+    // data-theme is set by themeScript before hydration, so React must not
+    // flag the attribute mismatch.
+    <html lang="en" suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: themeScript }} />
+      </head>
       <body
-        className={`${inter.variable} font-sans antialiased bg-black text-white min-h-screen flex flex-col`}
+        className={`${grotesk.variable} font-sans bg-background text-foreground min-h-screen flex flex-col`}
       >
         <Header />
         <main className="flex-1">{children}</main>

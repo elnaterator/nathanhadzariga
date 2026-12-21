@@ -13,38 +13,42 @@ export default function Home() {
   const featuredProjects = projects.slice(0, FEATURED_PROJECT_COUNT);
 
   return (
-    <div className="container mx-auto px-4 py-16">
-      {/* Hero Section */}
-      <div className="flex flex-col items-center text-center py-12 md:py-20">
-        <h1 className="text-5xl md:text-6xl font-bold mb-6 bg-gradient-to-r from-blue-400 to-purple-600 bg-clip-text text-transparent">
-          Nathan Hadzariga
+    <div className="page-container">
+      {/* Hero: the name, set large, is the one loud element on the site. */}
+      <section className="pt-16 pb-16 md:pt-28 md:pb-24">
+        <h1 className="text-[clamp(3.5rem,13vw,10.5rem)] font-extrabold leading-[0.86] tracking-[-0.05em]">
+          <span className="block">Nathan</span>{" "}
+          <span className="block">Hadzariga</span>
         </h1>
-        <p className="text-xl md:text-2xl text-gray-300 mb-4">
-          Staff Software Engineer at Experian
-        </p>
-        <p className="text-lg text-gray-400 max-w-2xl mb-12">
-          Building scalable systems, leading technical initiatives, and
-          delivering impactful solutions
-        </p>
 
-        {/* Quick Links */}
-        <div className="flex flex-wrap gap-4 justify-center">
-          <Link
-            href="/portfolio"
-            className="px-6 py-3 bg-blue-600 hover:bg-blue-700 text-white rounded-lg transition-colors font-medium"
-          >
-            View Portfolio
-          </Link>
-          <Link
-            href="/blog"
-            className="px-6 py-3 bg-gray-800 hover:bg-gray-700 text-white rounded-lg transition-colors font-medium border border-gray-700"
-          >
-            Read Blog
-          </Link>
+        <div className="mt-12 grid md:mt-16 md:grid-cols-12 md:gap-10">
+          <div className="md:col-span-6 md:col-start-7">
+            <p className="text-xl font-medium md:text-2xl">
+              Staff Software Engineer at Experian
+            </p>
+            <p className="mt-3 max-w-[48ch] text-lg text-muted">
+              Building scalable systems, leading technical initiatives, and
+              delivering impactful solutions
+            </p>
+            <div className="mt-8 flex flex-wrap gap-3">
+              <Link
+                href="/portfolio"
+                className="bg-foreground px-5 py-3 font-medium text-background transition-colors hover:bg-accent"
+              >
+                View portfolio
+              </Link>
+              <Link
+                href="/blog"
+                className="border border-foreground px-5 py-3 font-medium transition-colors hover:border-accent hover:text-accent"
+              >
+                Read blog
+              </Link>
+            </div>
+          </div>
         </div>
-      </div>
+      </section>
 
-      <div className="mx-auto max-w-5xl">
+      <div className="pb-12">
         {recentPosts.length > 0 && (
           <HomeSection
             id="recent-posts"

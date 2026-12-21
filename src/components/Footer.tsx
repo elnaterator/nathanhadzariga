@@ -5,30 +5,24 @@ export default function Footer() {
   const currentYear = new Date().getFullYear();
 
   return (
-    <footer className="w-full border-t border-gray-800 bg-black">
-      <div className="container mx-auto px-4 py-8">
-        <div className="flex flex-col md:flex-row justify-between items-center space-y-4 md:space-y-0">
-          {/* Copyright */}
-          <div className="text-gray-400 text-sm">
-            © {currentYear} Nathan Hadzariga. All rights reserved.
-          </div>
-
-          {/* Social Links */}
-          <div className="flex items-center space-x-6">
-            {socialLinks.map((link) => (
+    <footer className="w-full border-t border-rule">
+      <div className="page-container flex flex-col gap-4 py-10 text-sm text-muted md:flex-row md:items-center md:justify-between">
+        <p>© {currentYear} Nathan Hadzariga. All rights reserved.</p>
+        <ul className="flex items-center gap-6">
+          {socialLinks.map((link) => (
+            <li key={link.name}>
               <a
-                key={link.name}
                 href={link.url}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-gray-400 hover:text-white transition-colors"
+                className="transition-colors hover:text-foreground"
                 aria-label={link.name}
               >
                 <SocialIcon name={link.name} />
               </a>
-            ))}
-          </div>
-        </div>
+            </li>
+          ))}
+        </ul>
       </div>
     </footer>
   );

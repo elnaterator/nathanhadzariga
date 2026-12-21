@@ -1,5 +1,5 @@
 import { describe, it, expect, vi, beforeEach } from "vitest";
-import { render, screen } from "@testing-library/react";
+import { render, screen, fireEvent } from "@testing-library/react";
 import Header from "./Header";
 
 // Mock Next.js navigation hooks
@@ -54,7 +54,7 @@ describe("Header", () => {
     render(<Header />);
 
     const portfolioLink = screen.getByRole("link", { name: /portfolio/i });
-    expect(portfolioLink).toHaveClass("border-blue-500");
+    expect(portfolioLink).toHaveAttribute("aria-current", "page");
   });
 
   it("highlights About on /about", () => {
@@ -62,8 +62,9 @@ describe("Header", () => {
 
     render(<Header />);
 
-    expect(screen.getByRole("link", { name: /^about$/i })).toHaveClass(
-      "border-blue-500"
+    expect(screen.getByRole("link", { name: /^about$/i })).toHaveAttribute(
+      "aria-current",
+      "page"
     );
   });
 
@@ -72,11 +73,27 @@ describe("Header", () => {
 
     render(<Header />);
 
-    expect(screen.getByRole("link", { name: /^blog$/i })).toHaveClass(
-      "border-blue-500"
+    expect(screen.getByRole("link", { name: /^blog$/i })).toHaveAttribute(
+      "aria-current",
+      "page"
     );
-    expect(screen.getByRole("link", { name: /^home$/i })).not.toHaveClass(
-      "border-blue-500"
+    expect(screen.getByRole("link", { name: /^home$/i })).not.toHaveAttribute(
+      "aria-current"
     );
+  });
+
+  it("opens and closes the mobile menu", () => {
+    render(<Header />);
+    const button = screen.getByRole("button", { name: "Toggle menu" });
+    expect(button).toHaveAttribute("aria-expanded", "false");
+    expect(screen.getAllByRole("link", { name: /^blog$/i })).toHaveLength(1);
+
+    fireEvent.click(button);
+    expect(button).toHaveAttribute("aria-expanded", "true");
+    const mobileLinks = screen.getAllByRole("link", { name: /^blog$/i });
+    expect(mobileLinks).toHaveLength(2);
+
+    fireEvent.click(mobileLinks[1]);
+    expect(button).toHaveAttribute("aria-expanded", "false");
   });
 });
