@@ -40,7 +40,7 @@ installed but unused. Index page lists posts (title, date, reading time, summary
 first. Post page `/blog/[slug]` renders MDX with syntax highlighting and GFM. At least one
 seed post. Unit + E2E coverage.
 
-## 003 Portfolio page
+## 003 Portfolio page - BUILT
 
 Build `/portfolio` (currently 404, linked from header and home "View Portfolio" CTA).
 Showcase projects/work as cards: title, description, tech, links. Content defined in a typed
