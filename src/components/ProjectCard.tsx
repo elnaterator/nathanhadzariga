@@ -1,27 +1,5 @@
-import Link from "next/link";
-import type { Project, ProjectLink } from "@/content/projects";
-
-const linkClass = "text-sm text-blue-400 hover:text-blue-300 transition-colors";
-
-function CardLink({ link }: { link: ProjectLink }) {
-  if (link.href.startsWith("/")) {
-    return (
-      <Link href={link.href} className={linkClass}>
-        {link.label}
-      </Link>
-    );
-  }
-  return (
-    <a
-      href={link.href}
-      target="_blank"
-      rel="noopener noreferrer"
-      className={linkClass}
-    >
-      {link.label}
-    </a>
-  );
-}
+import CardLink from "@/components/CardLink";
+import type { Project } from "@/content/projects";
 
 export default function ProjectCard({ project }: { project: Project }) {
   const { title, description, tech, links } = project;
