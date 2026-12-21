@@ -56,7 +56,7 @@ contact/social links.
 Build `/poc` (currently 404, linked from header). Index of proof-of-concept experiments with
 short descriptions and links to demos or repos. Clarify scope with user during planning.
 
-## 006 Replace "coming soon" home state - BUILT
+## 006 Replace "coming soon" home state - SHIPPED
 
 Once 002–005 exist, drop the "Portfolio coming soon..." badge on `/` and update the hero to
 surface recent posts/projects. Update `AGENTS.md` "Pages planned" note.
