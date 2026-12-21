@@ -57,6 +57,16 @@ describe("Header", () => {
     expect(portfolioLink).toHaveClass("border-blue-500");
   });
 
+  it("highlights About on /about", () => {
+    mockUsePathname.mockReturnValue("/about");
+
+    render(<Header />);
+
+    expect(screen.getByRole("link", { name: /^about$/i })).toHaveClass(
+      "border-blue-500"
+    );
+  });
+
   it("keeps section active on nested paths but not Home", () => {
     mockUsePathname.mockReturnValue("/blog/hello-world");
 
