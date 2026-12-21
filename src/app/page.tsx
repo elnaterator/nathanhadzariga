@@ -1,10 +1,21 @@
 import Link from "next/link";
+import HomeSection from "@/components/HomeSection";
+import PostList from "@/components/PostList";
+import ProjectList from "@/components/ProjectList";
+import { projects } from "@/content/projects";
+import { getAllPosts } from "@/lib/posts";
+
+const RECENT_POST_COUNT = 3;
+const FEATURED_PROJECT_COUNT = 2;
 
 export default function Home() {
+  const recentPosts = getAllPosts().slice(0, RECENT_POST_COUNT);
+  const featuredProjects = projects.slice(0, FEATURED_PROJECT_COUNT);
+
   return (
     <div className="container mx-auto px-4 py-16">
-      <div className="flex flex-col items-center justify-center min-h-[60vh] text-center">
-        {/* Hero Section */}
+      {/* Hero Section */}
+      <div className="flex flex-col items-center text-center py-12 md:py-20">
         <h1 className="text-5xl md:text-6xl font-bold mb-6 bg-gradient-to-r from-blue-400 to-purple-600 bg-clip-text text-transparent">
           Nathan Hadzariga
         </h1>
@@ -15,14 +26,6 @@ export default function Home() {
           Building scalable systems, leading technical initiatives, and
           delivering impactful solutions
         </p>
-
-        {/* Coming Soon Badge */}
-        <div className="inline-flex items-center gap-2 px-4 py-2 bg-gray-800 rounded-full border border-gray-700 mb-8">
-          <div className="h-2 w-2 bg-blue-500 rounded-full animate-pulse"></div>
-          <span className="text-sm text-gray-300">
-            Portfolio coming soon...
-          </span>
-        </div>
 
         {/* Quick Links */}
         <div className="flex flex-wrap gap-4 justify-center">
@@ -39,6 +42,30 @@ export default function Home() {
             Read Blog
           </Link>
         </div>
+      </div>
+
+      <div className="mx-auto max-w-5xl">
+        {recentPosts.length > 0 && (
+          <HomeSection
+            id="recent-posts"
+            title="Recent posts"
+            href="/blog"
+            linkLabel="All posts"
+          >
+            <PostList posts={recentPosts} />
+          </HomeSection>
+        )}
+
+        {featuredProjects.length > 0 && (
+          <HomeSection
+            id="featured-projects"
+            title="Featured projects"
+            href="/portfolio"
+            linkLabel="All projects"
+          >
+            <ProjectList projects={featuredProjects} />
+          </HomeSection>
+        )}
       </div>
     </div>
   );

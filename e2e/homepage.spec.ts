@@ -22,19 +22,48 @@ test.describe("Homepage", () => {
     // Check description
     await expect(page.getByText(/building scalable systems/i)).toBeVisible();
 
-    // Check "coming soon" badge
-    await expect(page.getByText(/portfolio coming soon/i)).toBeVisible();
+    // "Coming soon" badge is gone
+    await expect(page.getByText(/portfolio coming soon/i)).toHaveCount(0);
+  });
+
+  test("should surface recent posts", async ({ page }) => {
+    await page.goto("/");
+
+    const section = page.getByRole("region", { name: "Recent posts" });
+    await expect(
+      section.getByRole("heading", { name: "Recent posts", level: 2 })
+    ).toBeVisible();
+    await expect(
+      section.getByRole("link", { name: "Hello, World" })
+    ).toHaveAttribute("href", "/blog/hello-world");
+    await expect(
+      section.getByRole("link", { name: /all posts/i })
+    ).toHaveAttribute("href", "/blog");
+  });
+
+  test("should surface featured projects", async ({ page }) => {
+    await page.goto("/");
+
+    const section = page.getByRole("region", { name: "Featured projects" });
+    await expect(
+      section.getByRole("heading", { name: "Featured projects", level: 2 })
+    ).toBeVisible();
+    await expect(section.getByRole("article").first()).toBeVisible();
+    await expect(
+      section.getByRole("link", { name: /all projects/i })
+    ).toHaveAttribute("href", "/portfolio");
   });
 
   test("should have navigation links", async ({ page }) => {
     await page.goto("/");
 
-    // Check that all nav links exist
-    const homeLink = page.getByRole("link", { name: /^home$/i });
-    const portfolioLink = page.getByRole("link", { name: /^portfolio$/i });
-    const blogLink = page.getByRole("link", { name: /^blog$/i });
-    const aboutLink = page.getByRole("link", { name: /^about$/i });
-    const pocsLink = page.getByRole("link", { name: /^pocs$/i });
+    // Check that all nav links exist (scoped: page content has its own links)
+    const nav = page.getByRole("navigation");
+    const homeLink = nav.getByRole("link", { name: /^home$/i });
+    const portfolioLink = nav.getByRole("link", { name: /^portfolio$/i });
+    const blogLink = nav.getByRole("link", { name: /^blog$/i });
+    const aboutLink = nav.getByRole("link", { name: /^about$/i });
+    const pocsLink = nav.getByRole("link", { name: /^pocs$/i });
 
     await expect(homeLink).toBeVisible();
     await expect(portfolioLink).toBeVisible();

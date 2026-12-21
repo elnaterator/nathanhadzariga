@@ -29,7 +29,7 @@ Run a single unit test file: `npx vitest run src/components/Header.test.tsx`
 
 This is a personal portfolio/blog site built with **Next.js 16 App Router**, **React 19**, and **Tailwind CSS v4**. It is deployed on Vercel.
 
-**Pages:** `/blog` (+ `/blog/[slug]`), `/portfolio`, `/poc`, `/about` exist. `/` still shows a "coming soon" state (roadmap item 006).
+**Pages:** `/blog` (+ `/blog/[slug]`), `/portfolio`, `/poc`, `/about` exist. `/` shows the hero plus recent posts and featured projects (first entries of `src/content/projects.ts`).
 
 **MDX support** is configured via `@next/mdx` for future blog/content pages. Page extensions include `.md` and `.mdx`. Custom MDX component overrides live in `mdx-components.tsx` at the root.
 
