@@ -1,0 +1,31 @@
+---
+title: Hello, World
+date: 2026-12-20
+summary: Kicking off the blog — what to expect here and how it's built.
+---
+
+Welcome to the blog. I'll write here about building scalable systems, technical
+leadership, and the experiments I run on the side.
+
+## How this blog is built
+
+Posts are MDX files in the repo, rendered by Next.js at build time.
+
+| Piece             | Choice             |
+| ----------------- | ------------------ |
+| Framework         | Next.js App Router |
+| Content           | MDX + frontmatter  |
+| Code highlighting | `rehype-highlight` |
+
+Each post is just a file with a little frontmatter on top:
+
+```ts
+type PostMeta = {
+  slug: string;
+  title: string;
+  date: string;
+  summary: string;
+};
+```
+
+More soon.

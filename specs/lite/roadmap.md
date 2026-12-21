@@ -32,7 +32,7 @@ Point it back at the PR's preview deployment URL so changes are tested before th
 deployments are public, so no bypass header is needed. Restore it if Vercel deployment
 protection is turned back on.
 
-## 002 Blog index and MDX posts
+## 002 Blog index and MDX posts - SHIPPED
 
 Build `/blog` (currently 404, linked from header and home CTA). MDX is already wired via
 `@next/mdx`; `gray-matter`, `reading-time`, `rehype-highlight`, `remark-gfm`, `date-fns` are
