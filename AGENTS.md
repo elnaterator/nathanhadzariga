@@ -37,9 +37,10 @@ This is a personal portfolio/blog site built with **Next.js 16 App Router**, **R
 
 **Path alias:** `@` maps to `./src` (configured in both `tsconfig.json` and `vitest.config.ts`).
 
-**CI pipeline** (`.github/workflows/ci.yml`) runs lint, typecheck, unit tests with coverage, build, and Playwright E2E against the live Vercel deployment (`https://nathanhadzariga.vercel.app`) in parallel jobs. E2E uses `VERCEL_AUTOMATION_BYPASS_SECRET` to bypass Vercel deployment protection.
+**CI/CD:** Vercel's Git integration deploys: every PR/branch push gets a public preview deployment, and a push to `main` deploys to production. `.github/workflows/ci.yml` only checks: on PRs and pushes to `main` it runs lint, format check, typecheck, unit tests with coverage, and build; on each successful Vercel deployment (`deployment_status` event) it runs Playwright E2E against that deployment's URL. A failing preview stays live for manual debugging.
 
 **Test conventions:**
+
 - Unit test files are colocated: `ComponentName.test.tsx` alongside `ComponentName.tsx`
 - Next.js hooks (`usePathname`, etc.) must be mocked via `vi.mock("next/navigation", ...)` in unit tests
 - E2E specs live in `e2e/` and use `@playwright/test`
