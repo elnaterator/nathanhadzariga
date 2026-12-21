@@ -1,7 +1,8 @@
 import Link from "next/link";
 import type { ProjectLink } from "@/content/projects";
 
-const linkClass = "text-sm text-blue-400 hover:text-blue-300 transition-colors";
+const linkClass =
+  "text-sm font-medium underline decoration-rule underline-offset-4 transition-colors hover:text-accent hover:decoration-accent";
 
 /** Site paths ("/...") stay in the tab via next/link; anything else opens in a new tab. */
 export default function CardLink({ link }: { link: ProjectLink }) {

@@ -9,6 +9,7 @@ type HomeSectionProps = {
   children: ReactNode;
 };
 
+/** Swiss two-column band: heading and index link on the left, content on the right. */
 export default function HomeSection({
   id,
   title,
@@ -19,19 +20,25 @@ export default function HomeSection({
   const headingId = `${id}-heading`;
 
   return (
-    <section aria-labelledby={headingId} className="mb-16">
-      <div className="flex items-baseline justify-between gap-4 mb-6">
-        <h2 id={headingId} className="text-3xl font-bold">
+    <section
+      aria-labelledby={headingId}
+      className="grid gap-6 border-t border-rule py-12 md:grid-cols-12 md:gap-10"
+    >
+      <div className="md:col-span-3">
+        <h2
+          id={headingId}
+          className="text-xl font-bold tracking-tight md:text-2xl"
+        >
           {title}
         </h2>
         <Link
           href={href}
-          className="text-sm text-blue-400 hover:text-blue-300 transition-colors whitespace-nowrap"
+          className="mt-2 inline-block text-sm text-muted underline decoration-rule underline-offset-4 transition-colors hover:text-accent hover:decoration-accent"
         >
-          {linkLabel} →
+          {linkLabel}
         </Link>
       </div>
-      {children}
+      <div className="md:col-span-9">{children}</div>
     </section>
   );
 }

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import PageHeader from "@/components/PageHeader";
 import PostList from "@/components/PostList";
 import { getAllPosts } from "@/lib/posts";
 
@@ -11,9 +12,13 @@ export default function BlogIndexPage() {
   const posts = getAllPosts();
 
   return (
-    <div className="container mx-auto max-w-3xl px-4 py-16">
-      <h1 className="text-4xl font-bold mb-10">Blog</h1>
-      <PostList posts={posts} />
+    <div className="page-container pb-24">
+      <PageHeader title="Blog">
+        Writing on software engineering, systems and leadership.
+      </PageHeader>
+      <div className="max-w-3xl border-t border-rule pt-8">
+        <PostList posts={posts} />
+      </div>
     </div>
   );
 }

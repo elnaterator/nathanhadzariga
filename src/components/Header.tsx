@@ -2,9 +2,20 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { useState } from "react";
+import ThemeToggle from "@/components/ThemeToggle";
+
+const navItems = [
+  { name: "Home", path: "/" },
+  { name: "Portfolio", path: "/portfolio" },
+  { name: "Blog", path: "/blog" },
+  { name: "POCs", path: "/poc" },
+  { name: "About", path: "/about" },
+];
 
 export default function Header() {
   const pathname = usePathname();
+  const [menuOpen, setMenuOpen] = useState(false);
 
   // Exact match for "/", prefix match for sections so /blog/post stays active.
   const isActive = (path: string) =>
@@ -12,63 +23,89 @@ export default function Header() {
       ? pathname === "/"
       : pathname === path || pathname.startsWith(`${path}/`);
 
-  const navItems = [
-    { name: "Home", path: "/" },
-    { name: "Portfolio", path: "/portfolio" },
-    { name: "Blog", path: "/blog" },
-    { name: "POCs", path: "/poc" },
-    { name: "About", path: "/about" },
-  ];
+  const linkClass = (path: string) =>
+    `text-[0.95rem] underline-offset-[6px] decoration-2 transition-colors hover:text-foreground ${
+      isActive(path)
+        ? "text-foreground underline decoration-accent"
+        : "text-muted"
+    }`;
 
   return (
-    <header className="sticky top-0 z-50 w-full border-b border-gray-800 bg-black/95 backdrop-blur supports-[backdrop-filter]:bg-black/60">
-      <nav className="container mx-auto flex h-16 items-center justify-between px-4">
-        {/* Logo/Name */}
-        <Link
-          href="/"
-          className="text-xl font-bold text-white hover:text-gray-300 transition-colors"
-        >
-          Nathan Hadzariga
-        </Link>
-
-        {/* Desktop Navigation */}
-        <ul className="hidden md:flex items-center space-x-6">
-          {navItems.map((item) => (
-            <li key={item.path}>
-              <Link
-                href={item.path}
-                className={`
-                  text-sm font-medium transition-colors hover:text-white
-                  ${
-                    isActive(item.path)
-                      ? "text-white border-b-2 border-blue-500"
-                      : "text-gray-400"
-                  }
-                `}
-              >
-                {item.name}
-              </Link>
-            </li>
-          ))}
-        </ul>
-
-        {/* Mobile Menu Button - placeholder for future implementation */}
-        <button
-          className="md:hidden text-gray-400 hover:text-white"
-          aria-label="Toggle menu"
-        >
-          <svg
-            className="h-6 w-6"
-            fill="none"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-            strokeWidth="2"
-            viewBox="0 0 24 24"
-            stroke="currentColor"
+    <header className="sticky top-0 z-50 w-full border-b border-rule bg-background/90 backdrop-blur">
+      <nav className="page-container">
+        <div className="flex h-16 items-center justify-between">
+          <Link
+            href="/"
+            className="font-bold tracking-tight text-foreground"
+            onClick={() => setMenuOpen(false)}
           >
-            <path d="M4 6h16M4 12h16M4 18h16"></path>
-          </svg>
-        </button>
+            Nathan Hadzariga
+          </Link>
+
+          <div className="flex items-center gap-1 md:gap-6">
+            <ul className="hidden md:flex items-center gap-8">
+              {navItems.map((item) => (
+                <li key={item.path}>
+                  <Link
+                    href={item.path}
+                    aria-current={isActive(item.path) ? "page" : undefined}
+                    className={linkClass(item.path)}
+                  >
+                    {item.name}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+
+            <ThemeToggle />
+
+            <button
+              type="button"
+              className="md:hidden -mr-2 p-2 text-muted hover:text-foreground"
+              aria-label="Toggle menu"
+              aria-expanded={menuOpen}
+              aria-controls="mobile-nav"
+              onClick={() => setMenuOpen((open) => !open)}
+            >
+              <svg
+                className="h-6 w-6"
+                fill="none"
+                strokeWidth="2"
+                viewBox="0 0 24 24"
+                stroke="currentColor"
+                aria-hidden="true"
+              >
+                {menuOpen ? (
+                  <path d="M6 6l12 12M18 6L6 18" />
+                ) : (
+                  <path d="M4 8h16M4 16h16" />
+                )}
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        {menuOpen && (
+          <ul
+            id="mobile-nav"
+            className="md:hidden flex flex-col gap-4 border-t border-rule py-6"
+          >
+            {navItems.map((item) => (
+              <li key={item.path}>
+                <Link
+                  href={item.path}
+                  aria-current={isActive(item.path) ? "page" : undefined}
+                  className={`text-2xl font-bold tracking-tight ${
+                    isActive(item.path) ? "text-foreground" : "text-muted"
+                  }`}
+                  onClick={() => setMenuOpen(false)}
+                >
+                  {item.name}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        )}
       </nav>
     </header>
   );
