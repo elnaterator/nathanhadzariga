@@ -46,7 +46,7 @@ Build `/portfolio` (currently 404, linked from header and home "View Portfolio" 
 Showcase projects/work as cards: title, description, tech, links. Content defined in a typed
 data file or MDX, not hardcoded in JSX.
 
-## 004 About page - BUILT
+## 004 About page - SHIPPED
 
 Build `/about` (currently 404, linked from header). Bio, role, experience highlights,
 contact/social links.
