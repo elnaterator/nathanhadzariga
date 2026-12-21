@@ -51,7 +51,7 @@ data file or MDX, not hardcoded in JSX.
 Build `/about` (currently 404, linked from header). Bio, role, experience highlights,
 contact/social links.
 
-## 005 POC page - BUILT
+## 005 POC page - SHIPPED
 
 Build `/poc` (currently 404, linked from header). Index of proof-of-concept experiments with
 short descriptions and links to demos or repos. Clarify scope with user during planning.
